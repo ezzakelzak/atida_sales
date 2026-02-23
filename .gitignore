@@ -1,0 +1,28 @@
+# Ignore everything at the root level
+/*
+
+# --- Root: keep only these files ---
+!.gitignore
+!README.md
+!generator.py
+!dataflow.py
+!sales_dag.py
+!.env.example
+!images/
+
+# Keep the images folder and its contents
+!images/**
+
+# Keep the dbt project folder itself
+!dbt_atida_sales/
+
+# Inside dbt_atida_sales: ignore everything ...
+dbt_atida_sales/*
+
+# ... except models/ and macros/
+!dbt_atida_sales/models/
+!dbt_atida_sales/macros/
+
+# Allow all files inside models/ and macros/ recursively
+!dbt_atida_sales/models/**
+!dbt_atida_sales/macros/**

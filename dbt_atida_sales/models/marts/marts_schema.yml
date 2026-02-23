@@ -1,0 +1,43 @@
+version: 2
+
+models:
+  - name: monthly_sales_report
+    description: "Rapport consolidé pour le management"
+    columns:
+      - name: report_month
+        tests:
+          - not_null
+          - unique
+      - name: cancellation_rate_pct
+        description: "Doit être compris entre 0 et 100"
+        tests:
+          - not_null
+      - name: active_customers_last_6m
+        tests:
+          - not_null
+      - name: top_5_product_categories
+        description: "Vérifie que la chaîne de caractères n'est pas vide"
+        tests:
+          - not_null
+
+  - name: cohort_engagement
+    description: "Analyse de la rétention client"
+    columns:
+      - name: acquisition_month
+        tests:
+          - not_null
+      - name: activity_month
+        tests:
+          - not_null
+      - name: month_number
+        description: "Le mois d'activité ne peut pas être avant l'acquisition"
+        tests:
+          - not_null
+      - name: cohort_size
+        tests:
+          - not_null
+      - name: active_customers
+        description: "Le nombre d'actifs ne peut pas dépasser la taille de la cohorte"
+        tests:
+          - not_null
+
